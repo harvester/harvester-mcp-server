@@ -11,10 +11,9 @@ import (
 )
 
 const (
-	// migrationToolsSet is the toolset of the VM Migration agent. Tools tagged with
-	// toolsSetBoth are loaded by both the SUSE Virtualization agent and the VM Migration agent.
+	// migrationToolsSet is the toolset of the VM Migration agent. rancher-ai-agent matches the
+	// toolset of a tool and of an AIAgentConfig as exact strings, so each tool belongs to one toolset.
 	migrationToolsSet = "vm-migration"
-	toolsSetBoth      = toolsSet + "," + migrationToolsSet
 
 	// Steve types used by the Rancher UI to link to migration resources.
 	steveTypeVirtualMachineImport = "migration.harvesterhci.io.virtualmachineimport"

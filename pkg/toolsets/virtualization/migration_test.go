@@ -540,11 +540,13 @@ func TestMigrationToolsRegistration(t *testing.T) {
 		toolsets[tool.Name], _ = tool.Meta[toolsSetAnn].(string)
 	}
 
-	for _, name := range []string{"listVirtualMachineImports", "getVirtualMachineImportStatus", "listMigrationPlans", "getMigrationPlanStatus", "getMigrationLogs",
-		"listVirtualMachines", "listVolumes", "listVirtualMachineNetworks", "listNodes", "inspectVolume"} {
-		assert.Equal(t, "virtualization,vm-migration", toolsets[name], name)
+	// rancher-ai-agent compares toolsets as exact strings: each tool has exactly one
+	for _, name := range []string{"listVirtualMachineImports", "getVirtualMachineImportStatus", "listMigrationPlans", "getMigrationPlanStatus", "getMigrationLogs"} {
+		assert.Equal(t, "vm-migration", toolsets[name], name)
 	}
-	assert.Equal(t, "virtualization", toolsets["listClusterNetworks"])
+	for _, name := range []string{"listVirtualMachines", "listVolumes", "listVirtualMachineNetworks", "listNodes", "inspectVolume", "listClusterNetworks"} {
+		assert.Equal(t, "virtualization", toolsets[name], name)
+	}
 	_, hasCreate := toolsets["createVirtualMachine"]
 	assert.False(t, hasCreate, "read-only mode must not register write tools")
 }

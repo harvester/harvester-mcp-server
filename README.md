@@ -50,8 +50,9 @@ The server supports two modes:
 Each tool is exposed through the MCP protocol and can be invoked by the Rancher AI agent.
 Tools carry a `toolset` annotation that the Rancher AI agent uses to pick the tools of each AIAgentConfig:
 `virtualization` ([aiagentconfig.yaml](aiagentconfig.yaml)) and `vm-migration`
-([aiagentconfig-vm-migration.yaml](aiagentconfig-vm-migration.yaml)). The migration tools and the read-only
-VM, volume, network and node tools belong to both.
+([aiagentconfig-vm-migration.yaml](aiagentconfig-vm-migration.yaml)). The agent matches the toolset as an exact
+string, so each tool belongs to one toolset: the five migration tools to `vm-migration`, the others to
+`virtualization`.
 
 | Tool                          | Description                                                                       |
 |-------------------------------|------------------------------------------------------------------------------------|
