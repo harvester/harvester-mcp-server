@@ -137,6 +137,20 @@ var K8sKindsToGVRs = map[string]schema.GroupVersionResource{
 	"clusternetwork":              {Group: "network.harvesterhci.io", Version: "v1beta1", Resource: "clusternetworks"},
 	"longhornvolume":              {Group: "longhorn.io", Version: "v1beta2", Resource: "volumes"},
 
+	// --- VM import Resources (Group: "migration.harvesterhci.io", vm-import-controller addon) ---
+	"virtualmachineimport": {Group: "migration.harvesterhci.io", Version: "v1beta1", Resource: "virtualmachineimports"},
+	"vmwaresource":         {Group: "migration.harvesterhci.io", Version: "v1beta1", Resource: "vmwaresources"},
+	"openstacksource":      {Group: "migration.harvesterhci.io", Version: "v1beta1", Resource: "openstacksources"},
+	"ovasource":            {Group: "migration.harvesterhci.io", Version: "v1beta1", Resource: "ovasources"},
+
+	// --- SUSE VM Migration Toolkit / Forklift Resources (Group: "forklift.konveyor.io") ---
+	// Prefixed to avoid collisions with generic kind names (plan, migration, provider).
+	"forkliftplan":       {Group: "forklift.konveyor.io", Version: "v1beta1", Resource: "plans"},
+	"forkliftmigration":  {Group: "forklift.konveyor.io", Version: "v1beta1", Resource: "migrations"},
+	"forkliftprovider":   {Group: "forklift.konveyor.io", Version: "v1beta1", Resource: "providers"},
+	"forkliftnetworkmap": {Group: "forklift.konveyor.io", Version: "v1beta1", Resource: "networkmaps"},
+	"forkliftstoragemap": {Group: "forklift.konveyor.io", Version: "v1beta1", Resource: "storagemaps"},
+
 	// --- RANCHER FLEET Resources (Group: "fleet.cattle.io") ---
 	"bundle":           {Group: "fleet.cattle.io", Version: "v1alpha1", Resource: "bundles"},
 	"gitrepo":          {Group: "fleet.cattle.io", Version: "v1alpha1", Resource: "gitrepos"},
