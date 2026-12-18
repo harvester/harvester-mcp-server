@@ -3,6 +3,7 @@
     "github>harvester/dependency-automation:renovate"
   ],
   "baseBranches": [
-    "main"
+    "main",
+    "v1.9"
   ]
 }
