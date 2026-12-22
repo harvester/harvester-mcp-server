@@ -47,7 +47,12 @@ The server supports two modes:
 
 ### Available Tools
 
-Each tool is exposed through the MCP protocol and can be invoked by the Rancher AI agent:
+Each tool is exposed through the MCP protocol and can be invoked by the Rancher AI agent.
+Tools carry a `toolset` annotation that the Rancher AI agent uses to pick the tools of each AIAgentConfig:
+`virtualization` ([aiagentconfig.yaml](aiagentconfig.yaml)) and `vm-migration`
+([aiagentconfig-vm-migration.yaml](aiagentconfig-vm-migration.yaml)). The agent matches the toolset as an exact
+string, so each tool belongs to one toolset: the five migration tools to `vm-migration`, the others to
+`virtualization`.
 
 | Tool                          | Description                                                                       |
 |-------------------------------|------------------------------------------------------------------------------------|
@@ -58,6 +63,11 @@ Each tool is exposed through the MCP protocol and can be invoked by the Rancher 
 | `listClusterNetworks`         | Lists ClusterNetwork resources on a Harvester / SUSE Virtualization cluster        |
 | `listNodes`                   | Lists nodes (hosts) on a Harvester / SUSE Virtualization cluster                   |
 | `inspectVolume`               | Inspects a storage volume (PersistentVolumeClaim), including Longhorn details when applicable |
+| `listVirtualMachineImports`   | Lists vm-import-controller VirtualMachineImports with state, current stage and error |
+| `getVirtualMachineImportStatus` | Returns the stage timeline, disk image progress, source readiness and hints of one VirtualMachineImport |
+| `listMigrationPlans`          | Lists SUSE VM Migration Toolkit (Forklift) Plans with one status line per VM       |
+| `getMigrationPlanStatus`      | Returns the per-VM migration pipeline (steps, durations, disk progress, errors) of a Forklift Plan |
+| `getMigrationLogs`            | Finds the controller, virt-v2v, importer or populator pod of a migration step and returns its filtered log |
 | `createVirtualMachineImage`   | Creates a VirtualMachineImage resource by downloading from a URL                   |
 | `createVirtualMachine`        | Creates a VirtualMachine from an existing image                                    |
 | `createVirtualMachinePlan`    | Returns the manifest that would be submitted to create a VirtualMachine, without creating it |

@@ -111,6 +111,61 @@ also returns the corresponding Longhorn Volume resource with replica scheduling,
 Use this when the user wants detailed information about a specific volume or needs to troubleshoot storage issues.`},
 		t.inspectVolume)
 
+	mcp.AddTool(mcpServer, &mcp.Tool{
+		Name: "listVirtualMachineImports",
+		Meta: map[string]any{
+			toolsSetAnn: migrationToolsSet,
+		},
+		Description: `Lists VirtualMachineImport resources of the vm-import-controller add-on on a Harvester / SUSE Virtualization cluster.
+Returns one summary per import: source kind and name, source VM, imported VM name, import status, state (Running, Completed, Failed, Retrying), current stage and error.
+Use this when the user asks about VM imports from VMware, OpenStack or OVA done with the vm-import-controller add-on.`},
+		t.listVirtualMachineImports)
+
+	mcp.AddTool(mcpServer, &mcp.Tool{
+		Name: "getVirtualMachineImportStatus",
+		Meta: map[string]any{
+			toolsSetAnn: migrationToolsSet,
+		},
+		Description: `Returns the status timeline of one VirtualMachineImport (vm-import-controller add-on) on a Harvester / SUSE Virtualization cluster.
+Returns the stages (preflight checks, source shutdown, disk export, disk image import, VM creation, VM running) with phase, start time and duration,
+the per-disk image progress, the source readiness, the imported VM state and troubleshooting hints.
+Use this when the user asks how an import is progressing or why it failed.`},
+		t.getVirtualMachineImportStatus)
+
+	mcp.AddTool(mcpServer, &mcp.Tool{
+		Name: "listMigrationPlans",
+		Meta: map[string]any{
+			toolsSetAnn: migrationToolsSet,
+		},
+		Description: `Lists migration plans of the SUSE VM Migration Toolkit (Forklift add-on, forklift.konveyor.io Plans) on a Harvester / SUSE Virtualization cluster.
+Returns one summary per plan: state (Ready, Running, Succeeded, Failed, Blocked, ...), migration type, source provider, target namespace, maps, blockers,
+and one line per VM with its phase, current step, failed step and error.
+Use this when the user asks about migration plans or VM migrations from VMware with the VM Migration Toolkit.`},
+		t.listMigrationPlans)
+
+	mcp.AddTool(mcpServer, &mcp.Tool{
+		Name: "getMigrationPlanStatus",
+		Meta: map[string]any{
+			toolsSetAnn: migrationToolsSet,
+		},
+		Description: `Returns the per-VM migration pipeline of a SUSE VM Migration Toolkit (Forklift) plan on a Harvester / SUSE Virtualization cluster.
+For each VM returns every step (Initialize, DiskAllocation, DiskTransfer, ImageConversion, DiskTransferV2v, Cutover, VirtualMachineCreation, ...) with phase,
+start time, duration, disk progress in GB, errors and which log component explains the step; plus plan conditions, the migrations that ran the plan,
+warm migration precopy counters and troubleshooting hints. Optionally filter by one source VM name or ID.`},
+		t.getMigrationPlanStatus)
+
+	mcp.AddTool(mcpServer, &mcp.Tool{
+		Name: "getMigrationLogs",
+		Meta: map[string]any{
+			toolsSetAnn: migrationToolsSet,
+		},
+		Description: `Finds the pods behind a VM migration step and returns the last log lines, filtered for errors, on a Harvester / SUSE Virtualization cluster.
+source=forklift: the forklift-controller, the virt-v2v conversion pod, CDI importer pods or volume populator pods of a plan (optionally one VM).
+source=import: the vm-import-controller log filtered by the import name, or the CDI importer pods of the import's disk images.
+component=auto picks the component that explains the failed or running step. Returns the pod state, termination message,
+virt-v2v progress markers and only the relevant log lines (libguestfs trace noise is removed).`},
+		t.getMigrationLogs)
+
 	if !t.ReadOnly {
 		mcp.AddTool(mcpServer, &mcp.Tool{
 			Name: "createVirtualMachineImage",

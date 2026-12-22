@@ -170,6 +170,13 @@ rancher-mcp-server     1/1     1            1           18m
 kubectl apply -f aiagentconfig.yaml
 ```
 
+Optionally, add the VM Migration agent. It uses the same MCP server and only the
+read-only tools tagged with the `vm-migration` toolset:
+
+```bash
+kubectl apply -f aiagentconfig-vm-migration.yaml
+```
+
 ## Restart the rancher-ai-agent pod
 
 You can do one of the following steps to reload the rancher-ai-agent pod:
